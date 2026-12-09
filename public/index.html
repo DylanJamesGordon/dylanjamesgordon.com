@@ -21,101 +21,170 @@
     <meta property="og:image:alt" content="Dylan James Gordon, Game Designer">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <header class="topbar">
-        <p class="topbar__name">Dylan James Gordon <span>Game Designer</span></p>
-        <nav class="topbar__links" aria-label="Links">
-            <a href="resume.pdf" data-viewer="resume-viewer">Resume</a>
-            <a href="https://www.linkedin.com/in/dylanjamesgordon/">LinkedIn</a>
-            <a href="mailto:dylanjamesgordon15@gmail.com">Email</a>
+    <header class="nav">
+        <nav class="nav__inner" aria-label="Sections">
+            <a class="nav__name" href="#home">Dylan Gordon</a>
+            <ul class="nav__links">
+                <li><a href="#rap-wizards">Rap Wizards</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a class="button" href="resume.pdf" download="Dylan Gordon Resume.pdf">Resume</a>
         </nav>
     </header>
 
-    <!-- One panel per page; site.js shows the one named in the URL hash
-         (no hash = home). Bracketed copy and gray boxes are placeholders. -->
-    <main class="stage">
-        <button class="stage__arrow stage__arrow--prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-
-        <!-- Same structure as a project panel, with a headshot in place of the reel. -->
-        <section class="panel" data-panel="home" aria-label="About">
-            <div class="panel__media">
-                <div class="media media--headshot"><img src="headshot.webp" width="960" height="1200" alt="Dylan James Gordon"></div>
-            </div>
-            <div class="panel__text">
-                <h1 class="panel__title">Dylan James Gordon</h1>
-                <p class="panel__role">Game Designer · Level, Quest &amp; Systems Design</p>
-                <ul class="tags" aria-label="Tools">
-                    <!-- One row per group: engine/code, art, and workflow/audio. -->
-                    <li data-tool="unity">Unity</li><li data-tool="unreal">Unreal Engine</li><li data-tool="blueprints">Blueprints</li><li data-tool="csharp">C#</li><li data-tool="maya">Maya</li><li data-tool="substance-painter">Substance Painter</li><li data-tool="photoshop">Photoshop</li><li data-tool="illustrator">Illustrator</li><li data-tool="vs-code">VS Code</li><li data-tool="github">GitHub</li><li data-tool="jira">Jira</li><li data-tool="fl-studio">FL Studio</li>
+    <!--
+        Every top-level section has four stacked layers, back to front:
+        background, mid, content, foreground. data-depth is reserved for
+        later effects. The content layer (data-depth="0") is never transformed.
+    -->
+    <main>
+        <section class="section" id="home" aria-labelledby="home-title">
+            <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
+            <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
+            <div class="layer layer--content" data-depth="0">
+                <h1 id="home-title">Dylan Gordon</h1>
+                <p class="hero__role">Game Designer, specializing in systems and technical design</p>
+                <p class="hero__actions">
+                    <a class="button" href="resume.pdf" download="Dylan Gordon Resume.pdf">Download Resume</a>
+                </p>
+                <ul class="links" aria-label="Contact">
+                    <li><a href="mailto:dylanjamesgordon15@gmail.com">Email</a></li>
+                    <li><a href="https://www.linkedin.com/in/dylanjamesgordon/">LinkedIn</a></li>
+                    <li><a href="https://github.com/DylanJamesGordon">GitHub</a></li>
                 </ul>
-                <p class="panel__bio">I love games, and I want to build the spaces, quests, and systems that make their worlds feel alive.</p>
-                <p class="panel__bio">By Fall 2027 I'll have a bachelor's in Games, Interactive Media &amp; Mobile Technology from Boise State University, my second degree after Management Information Systems at Washington State University. This past summer I interned at Curious Media as an HTML5/Unity developer and designer.</p>
-                <p class="panel__bio">Currently looking for a game design internship for Summer 2027. Based in Boise, ID, and eager to relocate.</p>
             </div>
+            <div class="layer layer--fg" data-depth="1.2" aria-hidden="true"></div>
         </section>
 
-        <section class="panel" data-panel="rap-wizards" data-tint="#7a4bd6" hidden>
-            <div class="panel__media">
-                <div class="media media--video">Reel</div>
-                <div class="media-strip">
-                    <div class="media">Shot</div>
-                    <div class="media">Shot</div>
-                    <div class="media">Shot</div>
+        <section class="section" id="rap-wizards" aria-labelledby="rap-wizards-title">
+            <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
+            <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
+            <div class="layer layer--content" data-depth="0">
+                <div class="intro">
+                    <h2 id="rap-wizards-title">Rap Wizards</h2>
+                    <p>Placeholder intro text.</p>
+                    <div class="media-placeholder" role="img" aria-label="Rap Wizards media placeholder"></div>
                 </div>
+
+                <article class="breakdown" id="rewards" aria-labelledby="rewards-title">
+                    <h3 id="rewards-title">Rewards and Progression</h3>
+                    <div class="media-placeholder" role="img" aria-label="Rewards and Progression media placeholder"></div>
+                    <h4>Goal</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What I Built</h4>
+                    <p>Placeholder text.</p>
+                    <h4>Why</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What the Data Showed</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What Changed</h4>
+                    <p>Placeholder text.</p>
+                </article>
+
+                <article class="breakdown" id="boss" aria-labelledby="boss-title">
+                    <h3 id="boss-title">Boss Fight</h3>
+                    <div class="media-placeholder" role="img" aria-label="Boss Fight media placeholder"></div>
+                    <h4>Goal</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What I Built</h4>
+                    <p>Placeholder text.</p>
+                    <h4>Why</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What the Data Showed</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What Changed</h4>
+                    <p>Placeholder text.</p>
+                </article>
+
+                <article class="breakdown" id="enemy-ai" aria-labelledby="enemy-ai-title">
+                    <h3 id="enemy-ai-title">Enemy AI</h3>
+                    <div class="media-placeholder" role="img" aria-label="Enemy AI media placeholder"></div>
+                    <h4>Goal</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What I Built</h4>
+                    <p>Placeholder text.</p>
+                    <h4>Why</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What the Data Showed</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What Changed</h4>
+                    <p>Placeholder text.</p>
+                </article>
+
+                <article class="breakdown" id="level" aria-labelledby="level-title">
+                    <h3 id="level-title">Map and Level Layout</h3>
+                    <div class="media-placeholder" role="img" aria-label="Map and Level Layout media placeholder"></div>
+                    <h4>Goal</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What I Built</h4>
+                    <p>Placeholder text.</p>
+                    <h4>Why</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What the Data Showed</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What Changed</h4>
+                    <p>Placeholder text.</p>
+                </article>
+
+                <article class="breakdown" id="ux" aria-labelledby="ux-title">
+                    <h3 id="ux-title">UX Testing and Data</h3>
+                    <div class="media-placeholder" role="img" aria-label="UX Testing and Data media placeholder"></div>
+                    <h4>Goal</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What I Built</h4>
+                    <p>Placeholder text.</p>
+                    <h4>Why</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What the Data Showed</h4>
+                    <p>Placeholder text.</p>
+                    <h4>What Changed</h4>
+                    <p>Placeholder text.</p>
+                </article>
             </div>
-            <div class="panel__text">
-                <h2 class="panel__title">Rap Wizards</h2>
-                <p class="panel__role">Solo Developer</p>
-                <ul class="tags"><li data-tool="unreal">Unreal Engine</li><li data-tool="blueprints">Blueprints</li><li data-tool="statetree">StateTree</li><li data-tool="niagara">Niagara</li><li data-tool="maya">Maya</li><li data-tool="substance-painter">Substance Painter</li></ul>
-                <p class="panel__pitch">A roguelike PvE MOBA set in an original world where street gangs worship fictional rap icons as gods and draw their magic from that devotion.</p>
-                <p class="panel__pitch">So far I've built enemy AI in StateTree, waves that push down lanes, a cash and XP economy, and combat with precise mouse aiming. I've also shaped the atmosphere, from sunset lighting and volumetric fog to Niagara smoke and flame effects.</p>
-            </div>
+            <div class="layer layer--fg" data-depth="1.2" aria-hidden="true"></div>
         </section>
 
-        <section class="panel" data-panel="studio-pending" data-tint="#d6874b" hidden>
-            <div class="panel__media">
-                <div class="media media--video">Reel</div>
-                <div class="media-strip">
-                    <div class="media">Shot</div>
-                    <div class="media">Shot</div>
-                    <div class="media">Shot</div>
-                </div>
+        <section class="section" id="about" aria-labelledby="about-title">
+            <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
+            <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
+            <div class="layer layer--content" data-depth="0">
+                <h2 id="about-title">About</h2>
+                <p>Placeholder bio.</p>
+                <h3>Experience</h3>
+                <ul class="experience">
+                    <li>
+                        <h4>studio\Blu</h4>
+                        <p>Placeholder role and dates.</p>
+                    </li>
+                    <li>
+                        <h4>Curious Media</h4>
+                        <p>Internship. Placeholder role and dates.</p>
+                    </li>
+                </ul>
             </div>
-            <div class="panel__text">
-                <h2 class="panel__title">Studio Pending</h2>
-                <p class="panel__role">Technical Director</p>
-                <ul class="tags"><li data-tool="unreal">Unreal Engine</li><li data-tool="github">GitHub</li><li data-tool="jira">Jira</li></ul>
-                <p class="panel__pitch">A small indie studio of five: two artists, two programmers, and a business lead. We're in early concept on our first game, an eldritch, nautical roguelite.</p>
-                <p class="panel__pitch">As Technical Director, I manage the codebase and version control, lead development alongside our other programmer, and help shape both the studio and our game through meetings, project management, and brainstorming.</p>
-            </div>
+            <div class="layer layer--fg" data-depth="1.2" aria-hidden="true"></div>
         </section>
 
-        <button class="stage__arrow stage__arrow--next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
+            <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
+            <div class="layer layer--content" data-depth="0">
+                <h2 id="contact-title">Contact</h2>
+                <p>Placeholder text.</p>
+                <ul class="links">
+                    <li><a href="mailto:dylanjamesgordon15@gmail.com">Email</a></li>
+                    <li><a href="https://www.linkedin.com/in/dylanjamesgordon/">LinkedIn</a></li>
+                    <li><a href="https://github.com/DylanJamesGordon">GitHub</a></li>
+                </ul>
+            </div>
+            <div class="layer layer--fg" data-depth="1.2" aria-hidden="true"></div>
+        </section>
     </main>
-
-    <!-- Same order as the panels. Thumbnails are placeholders until there's art. -->
-    <nav class="picker" aria-label="Projects">
-        <a class="picker__item" href="#" data-panel="home"><span class="picker__thumb"><img src="headshot.webp" alt=""></span><span class="picker__label">About</span></a>
-        <a class="picker__item" href="#rap-wizards" data-panel="rap-wizards"><span class="picker__thumb"></span><span class="picker__label">Rap Wizards</span></a>
-        <a class="picker__item" href="#studio-pending" data-panel="studio-pending"><span class="picker__thumb"></span><span class="picker__label">Studio Pending</span></a>
-    </nav>
-
-    <!-- In-page resume. The frame has no src until first opened. -->
-    <dialog class="viewer" id="resume-viewer" aria-label="Resume">
-        <div class="viewer__bar">
-            <span>Resume</span>
-            <a href="resume.pdf" download="Dylan James Gordon Resume.pdf">Download</a>
-            <button type="button" data-close>Close</button>
-        </div>
-        <iframe class="viewer__frame" title="Resume" data-src="resume.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH"></iframe>
-    </dialog>
-
-    <script src="site.js" type="module"></script>
-    <script src="viewer.js" type="module"></script>
 </body>
 
 </html>

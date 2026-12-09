@@ -1,48 +1,23 @@
-/* Geist, one variable file covering every weight. */
-@font-face {
-    font-family: "Geist";
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url("fonts/geist.woff2") format("woff2");
-}
-
 /* =============================================================================
-   Tokens — the whole look is driven from here.
+   Tokens. Neutral placeholders: every color and font comes from here.
    ========================================================================== */
 
 :root {
-    color-scheme: dark;
+    --color-bg: #ffffff;
+    --color-surface: #f2f2f2;
+    --color-text: #1a1a1a;
+    --color-text-muted: #666666;
+    --color-border: #d0d0d0;
+    --color-placeholder: #cccccc;
+    --color-accent: #333333;
+    --color-accent-text: #ffffff;
 
-    --bg: #101619;
-    --surface: #172024;
-    --ink: #eef5f6;
-    --ink-dim: #9fb3b6;
-    --ink-faint: #6f8487;
-    --hairline: rgb(238 243 246 / 14%);
-    --hairline-strong: rgb(238 243 246 / 30%);
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-    /* Hover color for anything without a brand color of its own. */
-    --neutral: #c9d4d6;
-
-    --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-    /* One type scale and one spacing scale, used everywhere. */
-    --text-s: 0.8125rem;
-    --text-m: 1rem;
-    --text-l: 1.25rem;
-    --text-xl: clamp(2rem, 4vw, 3.25rem);
-
-    --space-1: 0.5rem;
-    --space-2: 1rem;
-    --space-3: 1.5rem;
-    --space-4: 2.5rem;
-
-    --radius: 10px;
-    --edge: clamp(1rem, 3vw, 2.5rem);
-
-    /* Set per panel by site.js from data-tint. */
-    --tint: transparent;
+    --nav-height: 3.5rem;
+    --content-width: 56rem;
+    --edge: clamp(1rem, 4vw, 2.5rem);
 }
 
 *,
@@ -51,468 +26,187 @@
     box-sizing: border-box;
 }
 
-html,
-body {
-    height: 100%;
+html {
+    /* Anchored sections land below the sticky nav. */
+    scroll-padding-top: var(--nav-height);
 }
 
 body {
     margin: 0;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse 80% 60% at 50% 45%, color-mix(in srgb, var(--tint) 14%, transparent), transparent 70%),
-        var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: var(--text-m);
-    line-height: 1.5;
-    transition: background-color 0.4s;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
 }
 
 a {
-    color: inherit;
-}
-
-:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
+    color: var(--color-text);
 }
 
 /* =============================================================================
-   Top bar
+   Sticky nav
    ========================================================================== */
 
-.topbar {
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nav__inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--edge);
-    border-bottom: 1px solid var(--hairline);
-}
-
-.topbar__name {
-    margin: 0;
-    font-weight: 600;
-}
-
-.topbar__name span {
-    margin-left: var(--space-1);
-    color: var(--ink-dim);
-    font-weight: 400;
-}
-
-.topbar__links {
-    display: flex;
-    gap: var(--space-1);
-}
-
-.topbar__links a {
-    /* Equal widths, like the tool pills. Fits the longest label, LinkedIn. */
-    width: 6rem;
-    text-align: center;
-    padding: 0.4rem 0;
-    border: 1px solid var(--hairline-strong);
-    border-radius: 999px;
-    font-size: var(--text-s);
-    text-decoration: none;
-    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
-}
-
-.topbar__links a:hover {
-    border-color: var(--neutral);
-    background: color-mix(in srgb, var(--neutral) 16%, transparent);
-    color: var(--neutral);
-}
-
-/* =============================================================================
-   Stage — the one panel on screen, between two arrows
-   ========================================================================== */
-
-.stage {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--edge);
-    min-height: 0;
-}
-
-.stage__arrow {
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--hairline);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    background: none;
-    color: var(--ink-dim);
-    cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
-}
-
-.stage__arrow:hover {
-    color: var(--ink);
-    border-color: var(--hairline-strong);
-}
-
-.panel {
-    grid-column: 2;
-    grid-row: 1;
-    width: 100%;
-    max-width: 78rem;
-    max-height: 100%;
+    gap: 1.5rem;
+    min-height: var(--nav-height);
+    max-width: var(--content-width);
     margin: 0 auto;
-    animation: panel-in 0.3s ease-out;
+    padding: 0 var(--edge);
 }
 
-.panel[hidden] { /* Beats the project grid below. */
-    display: none !important;
+.nav__name {
+    font-weight: 600;
+    text-decoration: none;
 }
 
-@keyframes panel-in {
-    from { opacity: 0; transform: translateY(6px); }
+.nav__links {
+    display: flex;
+    gap: 1rem;
+    margin: 0 auto 0 0;
+    padding: 0;
+    list-style: none;
+    /* Resume stays visible at every width; the section links scroll if needed. */
+    overflow-x: auto;
+    white-space: nowrap;
 }
 
-/* Every panel: media on the left, text on the right. */
-
-.panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
-    align-items: center;
-    gap: var(--space-4);
+.button {
+    flex: none;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--color-accent);
+    color: var(--color-accent-text);
+    text-decoration: none;
+    border-radius: 4px;
 }
 
-/* The about panel shows one portrait in place of the reel and screenshots,
-   sized to the same height as that stack (reel + strip is about 3/4 of its width).
-   A portrait is narrow, so the text column gets the room instead, with the pair
-   centered; otherwise the name wraps and the bio runs off short screens. */
-.panel[data-panel="home"] {
-    grid-template-columns: auto minmax(0, 40rem);
+@media (max-width: 30rem) {
+    .nav__name { display: none; }
+}
+
+/* =============================================================================
+   Sections and their four layers
+   ========================================================================== */
+
+.section {
+    position: relative;
+    isolation: isolate;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Decorative layers fill the section behind and in front of the content. */
+.layer--bg,
+.layer--mid,
+.layer--fg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.layer--bg  { z-index: 0; }
+.layer--mid { z-index: 1; }
+.layer--fg  { z-index: 3; }
+
+/* The content layer is never transformed. */
+.layer--content {
+    position: relative;
+    z-index: 2;
+    transform: none !important;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 4rem var(--edge);
+}
+
+#home .layer--content {
+    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100svh - var(--nav-height));
+    display: flex;
+    flex-direction: column;
     justify-content: center;
 }
 
-.media.media--headshot {
-    aspect-ratio: 4 / 5;
-    height: min(calc((100svh - 25rem) * 4 / 3), 36rem);
-    width: auto;
-    max-width: 100%;
+.hero__role {
+    color: var(--color-text-muted);
 }
 
-.panel__bio {
-    margin: var(--space-3) 0 0;
-    max-width: 32rem;
-    color: var(--ink-dim);
-}
-
-.panel__bio + .panel__bio,
-.panel__pitch + .panel__pitch {
-    margin-top: var(--space-2);
-}
-
-.panel__media {
-    display: grid;
-    gap: var(--space-1);
-    /* Leave room for the screenshot strip so the reel never pushes off screen. */
-    max-width: calc((100svh - 25rem) * 16 / 9);
-    width: 100%;
-    justify-self: end;
-}
-
-.media {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 9;
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--ink-faint);
-    font-size: var(--text-s);
-    overflow: hidden;
-}
-
-.media {
-    position: relative;
-}
-
-/* Pinned to the edges for the same reason as the thumbnails. */
-.media > img,
-.media > video,
-.media > iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: 0;
-}
-
-.media-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-1);
-}
-
-.panel__title {
-    margin: 0;
-    font-size: var(--text-xl);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-}
-
-.panel__role {
-    margin: var(--space-1) 0 0;
-    color: var(--ink-dim);
-    font-size: var(--text-l);
-}
-
-.tags {
-    /* Every pill the same width, sized to fit the longest name (Substance Painter). */
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 9.5rem);
-    gap: var(--space-1);
-    margin: var(--space-2) 0 0;
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     padding: 0;
     list-style: none;
 }
 
-.tags li {
-    padding: 0.2rem 0.65rem;
-    text-align: center;
-    white-space: nowrap;
-    border: 1px solid var(--hairline);
-    border-radius: 999px;
-    color: var(--ink-dim);
-    font-size: var(--text-s);
-    cursor: default;
-    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
-}
-
-/* Hovering a tool lights it up in that brand's color. */
-.tags li[data-tool]:hover {
-    border-color: var(--brand);
-    background: color-mix(in srgb, var(--brand) 16%, transparent);
-    color: var(--brand);
-}
-
-/* Brand colors. Unity and Unreal are officially black and white, so they share the neutral hover. */
-[data-tool="unity"]             { --brand: var(--neutral); }
-[data-tool="unreal"]            { --brand: var(--neutral); }
-[data-tool="niagara"]           { --brand: var(--neutral); }
-[data-tool="statetree"]         { --brand: var(--neutral); }
-[data-tool="blueprints"]        { --brand: #3d9bff; }
-[data-tool="csharp"]            { --brand: #a179dc; }
-[data-tool="maya"]              { --brand: #37a5cc; }
-[data-tool="substance-painter"] { --brand: #b4f046; }
-[data-tool="photoshop"]         { --brand: #31a8ff; }
-[data-tool="illustrator"]       { --brand: #ff9a00; }
-[data-tool="fl-studio"]         { --brand: #ff7a1a; }
-[data-tool="github"]            { --brand: #a371f7; }
-[data-tool="vs-code"]           { --brand: #3c9cf0; }
-[data-tool="jira"]              { --brand: #2684ff; }
-
-.panel__pitch {
-    margin: var(--space-3) 0 0;
-    max-width: 32rem;
-    color: var(--ink-dim);
-}
-
 /* =============================================================================
-   Picker — the row of projects along the bottom
+   Rap Wizards
    ========================================================================== */
 
-.picker {
-    display: flex;
-    justify-content: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--edge) var(--space-3);
-    border-top: 1px solid var(--hairline);
-    overflow-x: auto;
+.breakdown {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
 }
 
-.picker__item {
-    display: grid;
-    justify-items: center;
-    gap: 0.4rem;
-    flex: 0 0 auto;
-    width: 7.5rem;
-    color: var(--ink-faint);
-    font-size: var(--text-s);
-    text-decoration: none;
-    transition: color 0.15s;
-}
-
-.picker__thumb {
-    display: grid;
-    place-items: center;
-    width: 100%;
+.media-placeholder {
     aspect-ratio: 16 / 9;
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius);
-    background: var(--surface);
-    font-size: 1.5rem;
-    opacity: 0.6;
-    transition: opacity 0.15s, border-color 0.15s, transform 0.15s;
-}
-
-.picker__thumb {
-    position: relative;
-    overflow: hidden;
-}
-
-/* Thumbnails are 16:9, so a portrait is cropped to the face. Pinned to the
-   box's edges: a percentage height doesn't resolve inside an aspect-ratio
-   grid cell, which left the crop centered and ignored object-position. */
-.picker__thumb > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 25%;
-}
-
-.picker__item:hover {
-    color: var(--ink-dim);
-}
-
-.picker__item:hover .picker__thumb {
-    opacity: 1;
-}
-
-.picker__item[aria-current="page"] {
-    color: var(--ink);
-}
-
-.picker__item[aria-current="page"] .picker__thumb {
-    opacity: 1;
-    border-color: var(--ink);
-    transform: translateY(-2px);
+    background: var(--color-placeholder);
+    margin: 1rem 0;
 }
 
 /* =============================================================================
-   Resume viewer
+   About
    ========================================================================== */
 
-.viewer {
-    width: min(56rem, 92vw);
-    height: 92vh;
+.experience {
     padding: 0;
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius);
-    background: var(--bg);
-    color: var(--ink);
-    overflow: hidden;
+    list-style: none;
 }
 
-.viewer[open] {
-    display: flex;
-    flex-direction: column;
+.experience h4 {
+    margin-bottom: 0;
 }
 
-.viewer::backdrop {
-    background: rgb(0 0 0 / 70%);
-}
-
-.viewer__bar {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-2);
-    border-bottom: 1px solid var(--hairline);
-    font-size: var(--text-s);
-}
-
-.viewer__bar span {
-    margin-right: auto;
-    font-weight: 600;
-}
-
-.viewer__bar a,
-.viewer__bar button {
-    padding: 0.3rem 0.8rem;
-    border: 1px solid var(--hairline-strong);
-    border-radius: 999px;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.viewer__frame {
-    flex: 1;
-    width: 100%;
-    border: 0;
-    background: #fff;
+.experience p {
+    margin-top: 0.25rem;
+    color: var(--color-text-muted);
 }
 
 /* =============================================================================
-   Small screens — stack everything and let the page scroll.
+   Motion
    ========================================================================== */
 
-@media (max-width: 50rem) {
-    body {
-        height: auto;
-        min-height: 100svh;
-        overflow: auto;
-    }
-
-    .topbar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-1);
-    }
-
-    .stage {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .stage__arrow {
-        display: none;
-    }
-
-    .panel {
-        grid-column: 1;
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-3);
-    }
-
-    .panel__media {
-        max-width: none;
-    }
-
-    .panel[data-panel="home"] {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .media.media--headshot {
-        height: auto;
-        width: min(100%, 18rem);
-        justify-self: start;
-    }
-
-    .picker {
-        justify-content: flex-start;
-        position: sticky;
-        bottom: 0;
-        background: var(--bg);
-    }
-
-    .picker__item {
-        width: 6rem;
-    }
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * {
-        animation: none !important;
-        transition: none !important;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Depth layers stay put. */
+    [data-depth] {
+        transform: none !important;
     }
 }
