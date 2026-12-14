@@ -20,8 +20,8 @@
     --nav-bar: 64px;
     --nav-height: calc(var(--nav-bar) + 5 * var(--stripe-band));
     /* One container for the nav, every section, and the footer. */
-    --content-width: 1440px;
-    --edge: 64px;
+    --content-width: 1760px;
+    --edge: clamp(24px, 4vw, 80px);
     /* Side padding that puts full-width blocks' content on the container edge. */
     --gutter: max(var(--edge), calc((100% - var(--content-width)) / 2 + var(--edge)));
     --measure: 680px;
@@ -57,14 +57,6 @@
 
         color-scheme: dark;
     }
-}
-
-@media (max-width: 1023px) {
-    :root { --edge: 32px; }
-}
-
-@media (max-width: 767px) {
-    :root { --edge: 24px; }
 }
 
 *,
