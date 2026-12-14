@@ -11,9 +11,7 @@
     --rule: #1C1C1F;
     --blue: #0A3CFF;
 
-    --font-display: "Unbounded", system-ui, sans-serif;
-    --font-body: "Archivo", system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --font-body: "Schibsted Grotesk", system-ui, sans-serif;
 
     --nav-height: 64px;
     /* One container for the nav, every section, and the footer. */
@@ -57,14 +55,12 @@ p {
     max-width: var(--measure);
 }
 
-/* Unbounded is reserved for the name, the DJG mark, and section titles. */
+/* Heavy weight for the name, the DJG mark, and titles. */
 h1,
 h2,
 .nav__mark {
-    font-family: var(--font-display);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
+    font-weight: 800;
+    letter-spacing: -0.025em;
 }
 
 h1 {
@@ -93,7 +89,6 @@ h2::after {
 
 h3,
 h4 {
-    font-family: var(--font-body);
     font-weight: 500;
 }
 
@@ -146,7 +141,7 @@ a {
     margin: 0 0 0 auto;
     padding: 0;
     list-style: none;
-    font-family: var(--font-mono);
+    font-weight: 500;
     font-size: 0.875rem;
     white-space: nowrap;
 }
@@ -176,7 +171,6 @@ a {
     padding: 8px 16px;
     background: var(--blue);
     color: var(--text);
-    font-family: var(--font-body);
     font-size: 16px;
     font-weight: 500;
     text-decoration: none;
@@ -202,7 +196,7 @@ a {
 
 .hero__label {
     margin: 0 0 16px;
-    font-family: var(--font-mono);
+    font-weight: 500;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -236,7 +230,7 @@ a {
     margin: 0;
     padding: 0;
     list-style: none;
-    font-family: var(--font-mono);
+    font-weight: 500;
 }
 
 .footer__links a {
@@ -284,7 +278,7 @@ a {
     grid-template-columns: max-content 1fr;
     gap: 8px 24px;
     margin: 0;
-    font-family: var(--font-mono);
+    font-weight: 500;
     font-size: 13px;
 }
 
@@ -361,7 +355,7 @@ a {
 .card__tags,
 .case__tags {
     margin: 0;
-    font-family: var(--font-mono);
+    font-weight: 500;
     color: var(--text-subtle);
 }
 
@@ -374,7 +368,7 @@ a {
    ========================================================================== */
 
 .text-link {
-    font-family: var(--font-mono);
+    font-weight: 500;
     font-size: 13px;
     text-decoration: none;
 }
@@ -461,7 +455,7 @@ a {
     align-items: center;
     gap: 16px 24px;
     padding: 32px var(--gutter);
-    font-family: var(--font-mono);
+    font-weight: 500;
     font-size: 13px;
     color: var(--text-subtle);
 }
