@@ -163,21 +163,24 @@ a {
     .nav .button { margin-left: auto; }
 }
 
+/* At rest it reads like a nav link; the transparent pill keeps hover from shifting anything. */
 .button {
     flex: none;
     display: inline-block;
     padding: 8px 16px;
-    background: var(--blue);
+    background: transparent;
     color: var(--text);
-    font-size: 16px;
+    font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
     border-radius: 999px;
-    transition: box-shadow 0.2s;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .button:hover,
 .button:focus-visible {
+    background: var(--blue);
+    color: var(--text);
     box-shadow: 0 0 22px 3px rgba(10, 60, 255, 0.85);
 }
 
