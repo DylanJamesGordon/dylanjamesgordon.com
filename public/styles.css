@@ -267,17 +267,37 @@ a {
     color: var(--text-muted);
 }
 
+/* Full-bleed hero: image (or fallback color), dark overlay, text centered vertically. */
 #home {
-    padding-bottom: 48px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 480px;
+    height: calc(100vh - var(--nav-height) - 1px);
+    height: calc(100svh - var(--nav-height) - 1px);
+    padding-block: 64px;
+    background: #3E5275 url("/images/hero.jpg") center / cover no-repeat;
+}
+
+#home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(20, 27, 44, 0.55);
+}
+
+/* Cream on the overlay in both themes. */
+#home,
+#home .hero__label,
+#home .hero__tagline {
+    color: #EDE6D6;
 }
 
 #home .hero__tagline {
-    margin-bottom: 16px;
-}
-
-.hero__intro {
-    margin: 0;
-    color: var(--text-muted);
+    margin-bottom: 0;
 }
 
 /* Plain monospace link rows: About's contact links and the footer's. */
@@ -317,29 +337,27 @@ a {
     background: var(--rule);
 }
 
-/* Overview: text and details on the left, media on the right. */
-/* 12-column grid: text spans 5, media spans 7. */
+/* Overview: heading and intro on the left, details on the right. */
 .overview {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 32px;
-    align-items: start;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px 48px;
 }
 
-.overview > :first-child { grid-column: span 5; }
-.overview > :last-child  { grid-column: span 7; }
+.overview p {
+    margin: 0;
+}
 
 @media (max-width: 899px) {
-    .overview { grid-template-columns: minmax(0, 1fr); }
-    .overview > :first-child,
-    .overview > :last-child { grid-column: auto; }
+    .overview { flex-direction: column; }
 }
 
 .details {
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: 8px 24px;
-    margin: 24px 0 0;
+    margin: 0;
     font-family: var(--font-mono);
     font-size: 13px;
 }
@@ -357,22 +375,26 @@ a {
     margin: 0;
 }
 
-/* Breakdown cards */
+/* Breakdown cards: one row on desktop. */
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 24px;
     margin: 48px 0 0;
     padding: 0;
     list-style: none;
 }
 
-@media (max-width: 1023px) {
-    .cards { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1279px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 639px) {
-    .cards { grid-template-columns: 1fr; }
+@media (max-width: 899px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+    .cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 .card {
@@ -399,16 +421,16 @@ a {
     font-size: 20px;
 }
 
-.card__summary {
-    margin: 0 0 16px;
-    font-size: 16px;
+/* Role tags, on cards and case study pages. */
+.card__tags,
+.case__tags {
+    margin: 0;
+    font-family: var(--font-mono);
     color: var(--text-muted);
 }
 
-.card__cta {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 13px;
+.card__tags {
+    font-size: 12px;
 }
 
 /* =============================================================================
@@ -432,23 +454,28 @@ a {
 
 /* Same size as the homepage H2. */
 .case h1 {
-    margin: 0 0 32px;
+    margin: 0 0 16px;
     font-size: clamp(24px, 2.5vw, 32px);
     line-height: 1.1;
 }
 
-.case__media {
-    max-width: 960px;
+.case__tags {
+    margin: 0 0 32px;
+    font-size: 13px;
 }
 
-.case h2 {
-    margin: 48px 0 8px;
-    font-family: var(--font-body);
-    font-weight: 500;
-    font-size: 22px;
-    line-height: 1.25;
-    text-transform: none;
-    letter-spacing: normal;
+.case__list {
+    max-width: var(--measure);
+    margin: 0 0 48px;
+    padding-left: 24px;
+}
+
+.case__list li + li {
+    margin-top: 8px;
+}
+
+.case__media {
+    max-width: 1200px;
 }
 
 .case__next {
@@ -458,6 +485,18 @@ a {
 /* =============================================================================
    About
    ========================================================================== */
+
+/* Left: headshot and bio. Right: Experience, Skills, Contact. */
+.about {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: start;
+}
+
+@media (max-width: 899px) {
+    .about { grid-template-columns: minmax(0, 1fr); }
+}
 
 .about__intro {
     display: flex;
@@ -474,7 +513,15 @@ a {
     border-radius: var(--radius);
 }
 
-.about__intro p:first-child {
+.about__intro p {
+    margin: 0;
+}
+
+.about__details h3 {
+    margin: 48px 0 16px;
+}
+
+.about__details h3:first-child {
     margin-top: 0;
 }
 
@@ -482,6 +529,7 @@ a {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
@@ -500,17 +548,17 @@ a {
 }
 
 .experience {
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-/* The first company sits 24px under the Experience H3. */
 .experience li:first-child h4 {
     margin-top: 0;
 }
 
 .experience p {
-    margin-top: 0;
+    margin: 0;
     color: var(--text-muted);
 }
 
