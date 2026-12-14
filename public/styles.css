@@ -144,17 +144,9 @@ a {
     white-space: nowrap;
 }
 
-.nav__links a {
-    text-decoration: none;
-}
-
-.nav__links a:hover,
-.nav__links a:focus-visible {
-    text-decoration: underline;
-}
-
+/* 32px between pills, matching the gap between the section links. */
 .nav .button {
-    margin: 0 0 0 16px;
+    margin: 0 0 0 32px;
 }
 
 /* Phones: DJG on the left, Resume on the right. */
@@ -163,7 +155,9 @@ a {
     .nav .button { margin-left: auto; }
 }
 
-/* At rest it reads like a nav link; the transparent pill keeps hover from shifting anything. */
+/* Nav items (Work, About, Resume): a transparent pill at rest that fills blue
+   and glows on hover and keyboard focus, so nothing shifts. */
+.nav__links a,
 .button {
     flex: none;
     display: inline-block;
@@ -177,6 +171,8 @@ a {
     transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
+.nav__links a:hover,
+.nav__links a:focus-visible,
 .button:hover,
 .button:focus-visible {
     background: var(--blue);
