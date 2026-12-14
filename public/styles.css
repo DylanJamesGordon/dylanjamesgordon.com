@@ -16,10 +16,12 @@
     --font-body: "Archivo", system-ui, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-    --stripe-band: 3px;
-    --nav-height: calc(3.5rem + 5 * var(--stripe-band));
-    --content-width: 56rem;
-    --edge: clamp(1rem, 4vw, 2.5rem);
+    --stripe-band: 6px;
+    --nav-bar: 64px;
+    --nav-height: calc(var(--nav-bar) + 5 * var(--stripe-band));
+    /* One container for the nav and every section. */
+    --content-width: 1200px;
+    --edge: 48px;
     --radius: 2px;
 
     color-scheme: light;
@@ -54,6 +56,10 @@
     }
 }
 
+@media (max-width: 767px) {
+    :root { --edge: 24px; }
+}
+
 *,
 *::before,
 *::after {
@@ -78,6 +84,11 @@ h1, h2, h3, h4 {
     line-height: 1.2;
 }
 
+/* Spacing scale: 8, 16, 24, 32, 48, 64, 96px. Browser defaults are replaced. */
+p, ul, h3, h4 {
+    margin: 0 0 16px;
+}
+
 /* Unbounded is reserved for the name, the DJG mark, and section titles. */
 h1,
 h2,
@@ -95,7 +106,7 @@ h1 {
 
 h2 {
     font-size: clamp(1.5rem, 4vw, 2.25rem);
-    margin: 0 0 1.5rem;
+    margin: 0 0 24px;
 }
 
 h3 {
@@ -118,7 +129,7 @@ a {
 }
 
 .section-label {
-    margin: 0 0 1rem;
+    margin: 0 0 16px;
 }
 
 /* =============================================================================
@@ -151,8 +162,7 @@ a {
 .nav__inner {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    min-height: 3.5rem;
+    height: var(--nav-bar);
     max-width: var(--content-width);
     margin: 0 auto;
     padding: 0 var(--edge);
@@ -166,8 +176,8 @@ a {
 
 .nav__links {
     display: flex;
-    gap: 1.25rem;
-    margin: 0 auto 0 0;
+    gap: 32px;
+    margin: 0 0 0 auto;
     padding: 0;
     list-style: none;
     font-family: var(--font-mono);
@@ -188,35 +198,39 @@ a {
 
 .theme-toggle {
     flex: none;
+    display: flex;
+    margin: 0 0 0 24px;
     padding: 0;
     background: none;
     border: 0;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
+    color: var(--text);
     cursor: pointer;
 }
 
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-    color: var(--text);
-    text-decoration: underline;
+/* Moon in light mode, sun in dark mode. */
+.theme-toggle__sun,
+[data-theme="dark"] .theme-toggle__moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle__sun {
+    display: block;
+}
+
+.nav .button {
+    margin: 0 0 0 16px;
 }
 
 .button {
     flex: none;
     display: inline-block;
-    padding: 0.5rem 1rem;
+    padding: 8px 16px;
     background: var(--button-bg);
     color: var(--button-text);
     font-family: var(--font-body);
     font-weight: 500;
     text-decoration: none;
     border-radius: var(--radius);
-}
-
-@media (max-width: 30rem) {
-    .nav__inner { gap: 1rem; }
 }
 
 /* =============================================================================
@@ -249,33 +263,58 @@ a {
     transform: none !important;
     max-width: var(--content-width);
     margin: 0 auto;
-    padding: 7rem var(--edge);
+    padding: 96px var(--edge);
 }
 
-#home .layer--content {
-    min-height: calc(100vh - var(--nav-height));
-    min-height: calc(100svh - var(--nav-height));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.hero__role {
-    margin: 1.25rem 0 2rem;
+.hero__label {
+    margin: 0 0 16px;
     font-family: var(--font-mono);
-    font-size: 0.9375rem;
+    font-size: 13px;
     color: var(--accent);
 }
 
+#home h1 {
+    margin: 0 0 24px;
+}
+
+.hero__tagline {
+    margin: 0 0 48px;
+    font-size: 18px;
+    color: var(--text-muted);
+}
+
 .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 32px;
+}
+
+.hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
     margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.hero__links a {
+    text-decoration: none;
+}
+
+.hero__links a:hover,
+.hero__links a:focus-visible {
+    text-decoration: underline;
 }
 
 .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
-    margin: 2rem 0 0;
+    gap: 24px;
+    margin: 32px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -285,13 +324,13 @@ a {
    ========================================================================== */
 
 .breakdown {
-    margin-top: 5rem;
-    padding-top: 3rem;
+    margin-top: 64px;
+    padding-top: 48px;
     border-top: 1px solid var(--rule);
 }
 
 .breakdown h4 {
-    margin: 2rem 0 0.5rem;
+    margin: 32px 0 8px;
 }
 
 .breakdown h4 + p {
@@ -301,7 +340,7 @@ a {
 .media-placeholder {
     aspect-ratio: 16 / 9;
     background: var(--rule);
-    margin: 2rem 0;
+    margin: 32px 0;
 }
 
 /* =============================================================================
@@ -311,7 +350,7 @@ a {
 .about__intro {
     display: flex;
     align-items: flex-start;
-    gap: 2rem;
+    gap: 32px;
 }
 
 .about__photo {
@@ -330,13 +369,13 @@ a {
 .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 8px;
     padding: 0;
     list-style: none;
 }
 
 .tags li {
-    padding: 0.125rem 0.625rem;
+    padding: 0 8px;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     font-family: var(--font-mono);
@@ -349,7 +388,7 @@ a {
 }
 
 .about__intro + h3 {
-    margin-top: 3rem;
+    margin-top: 48px;
 }
 
 .experience {
@@ -357,13 +396,17 @@ a {
     list-style: none;
 }
 
+.experience li + li {
+    margin-top: 24px;
+}
+
 .experience h4 {
-    margin-bottom: 0;
+    margin-bottom: 8px;
     font-weight: 500;
 }
 
 .experience p {
-    margin-top: 0.25rem;
+    margin-top: 0;
     color: var(--text-muted);
 }
 

@@ -12,9 +12,8 @@
         root.setAttribute("data-theme", theme);
         var button = document.querySelector(".theme-toggle");
         if (button) {
-            var next = theme === "dark" ? "Light" : "Dark";
-            button.textContent = next;
-            button.setAttribute("aria-label", "Switch to " + next.toLowerCase() + " theme");
+            var next = theme === "dark" ? "light" : "dark";
+            button.setAttribute("aria-label", "Switch to " + next + " mode");
         }
     }
 
