@@ -71,19 +71,8 @@ h1 {
 /* Space above an H2 comes from the section padding. */
 h2 {
     font-size: clamp(24px, 2.5vw, 32px);
-    display: flex;
-    align-items: center;
-    gap: 12px;
     line-height: 1.1;
     margin: 0 0 24px;
-}
-
-/* A 1px blue line fills the rest of the row after each H2. */
-h2::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, #0A3CFF, rgba(10, 60, 255, 0));
 }
 
 h3,
