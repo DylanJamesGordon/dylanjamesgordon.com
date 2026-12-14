@@ -19,9 +19,12 @@
     --stripe-band: 6px;
     --nav-bar: 64px;
     --nav-height: calc(var(--nav-bar) + 5 * var(--stripe-band));
-    /* One container for the nav and every section. */
-    --content-width: 1200px;
-    --edge: 48px;
+    /* One container for the nav, every section, and the footer. */
+    --content-width: 1440px;
+    --edge: 64px;
+    /* Side padding that puts full-width blocks' content on the container edge. */
+    --gutter: max(var(--edge), calc((100% - var(--content-width)) / 2 + var(--edge)));
+    --measure: 680px;
     --radius: 2px;
 
     color-scheme: light;
@@ -56,6 +59,10 @@
     }
 }
 
+@media (max-width: 1023px) {
+    :root { --edge: 32px; }
+}
+
 @media (max-width: 767px) {
     :root { --edge: 24px; }
 }
@@ -77,16 +84,18 @@ body {
     color: var(--text);
     font-family: var(--font-body);
     font-weight: 400;
+    font-size: 18px;
     line-height: 1.6;
 }
 
-h1, h2, h3, h4 {
-    line-height: 1.2;
+/* Spacing scale: 4 (small elements only), 8, 16, 24, 32, 48, 64, 96px. Browser defaults are replaced. */
+p, ul {
+    margin: 0 0 16px;
 }
 
-/* Spacing scale: 4 (small elements only), 8, 16, 24, 32, 48, 64, 96px. Browser defaults are replaced. */
-p, ul, h3, h4 {
-    margin: 0 0 16px;
+/* Paragraphs keep a readable line length; headings and media use the full width. */
+p {
+    max-width: var(--measure);
 }
 
 /* Unbounded is reserved for the name, the DJG mark, and section titles. */
@@ -100,40 +109,42 @@ h2,
 }
 
 h1 {
-    font-size: clamp(2rem, 6vw, 3.75rem);
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.05;
     margin: 0;
 }
 
+/* Space above an H2 comes from the section padding. */
 h2 {
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
-    margin: 0 0 24px;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    margin: 0 0 32px;
+}
+
+h3,
+h4 {
+    font-family: var(--font-body);
+    font-weight: 500;
 }
 
 h3 {
-    font-family: var(--font-body);
-    font-weight: 500;
-    font-size: 1.25rem;
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 64px 0 24px;
+}
+
+h4 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 32px 0 8px;
 }
 
 a {
     color: var(--text);
 }
 
-/* Small monospace labels. */
-.section-label,
-.breakdown h4 {
-    font-family: var(--font-mono);
-    font-weight: 400;
-    font-size: 0.8125rem;
-    color: var(--label);
-}
-
-.section-label {
-    margin: 0 0 16px;
-}
-
 /* =============================================================================
-   Sticky nav, with the five-band stripe across its top edge
+   Sticky header: the five-band stripe, then the nav
    ========================================================================== */
 
 .nav {
@@ -145,9 +156,7 @@ a {
 }
 
 /* Hard color stops, so these read as five solid bands. */
-.nav::before {
-    content: "";
-    display: block;
+.stripe {
     height: calc(5 * var(--stripe-band));
     background: linear-gradient(
         to bottom,
@@ -232,6 +241,7 @@ a {
     background: var(--button-bg);
     color: var(--button-text);
     font-family: var(--font-body);
+    font-size: 16px;
     font-weight: 500;
     text-decoration: none;
     border-radius: var(--radius);
@@ -243,7 +253,7 @@ a {
 
 /* Rules run full width; the side padding keeps content on the nav's container edge. */
 .section {
-    padding: 96px max(var(--edge), calc((100% - var(--content-width)) / 2 + var(--edge)));
+    padding: 96px var(--gutter);
     border-bottom: 1px solid var(--rule);
 }
 
@@ -305,24 +315,20 @@ a {
    Rap Wizards
    ========================================================================== */
 
+/* 64px before the rule, and the H3's own 64px after it. */
 .breakdown {
     margin-top: 64px;
-    padding-top: 48px;
     border-top: 1px solid var(--rule);
-}
-
-.breakdown h4 {
-    margin: 32px 0 8px;
-}
-
-.breakdown h4 + p {
-    margin-top: 0;
 }
 
 .media-placeholder {
     aspect-ratio: 16 / 9;
     background: var(--rule);
-    margin: 32px 0;
+    margin: 32px 0 0;
+}
+
+h3 + .media-placeholder {
+    margin-top: 0;
 }
 
 /* =============================================================================
@@ -369,27 +375,34 @@ a {
     .about__photo { width: 6rem; }
 }
 
-.about__intro + h3 {
-    margin-top: 48px;
-}
-
 .experience {
     padding: 0;
     list-style: none;
 }
 
-.experience li + li {
-    margin-top: 24px;
-}
-
-.experience h4 {
-    margin-bottom: 8px;
-    font-weight: 500;
+/* The first company sits 24px under the Experience H3. */
+.experience li:first-child h4 {
+    margin-top: 0;
 }
 
 .experience p {
     margin-top: 0;
     color: var(--text-muted);
+}
+
+/* =============================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+    padding: 32px var(--gutter);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--label);
+}
+
+.footer p {
+    margin: 0;
 }
 
 /* =============================================================================
