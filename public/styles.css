@@ -191,6 +191,34 @@ a {
     padding: 64px var(--gutter);
 }
 
+/* Blue fading dividers between sections and above the footer, spanning the
+   content container and sitting at the midpoint of each gap. */
+.section + .section,
+.footer {
+    position: relative;
+}
+
+.section + .section::before,
+.footer::before {
+    content: "";
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #0A3CFF, rgba(10, 60, 255, 0));
+}
+
+/* Hero bottom padding 48px + next top padding 64px: midpoint is 8px into the next section. */
+#home + .section::before {
+    top: 8px;
+}
+
+/* Section bottom padding 64px + footer top padding 32px: midpoint is 16px above the footer. */
+.footer::before {
+    top: -16px;
+}
+
 .hero__label {
     margin: 0 0 16px;
     font-weight: 500;
