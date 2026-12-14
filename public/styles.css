@@ -76,6 +76,7 @@ h2 {
     gap: 12px;
     line-height: 1.1;
     margin: 0 0 24px;
+    text-shadow: 0 6px 24px rgba(10, 60, 255, 0.6);
 }
 
 /* A 1px blue line fills the rest of the row after each H2. */
@@ -135,7 +136,7 @@ a {
 
 .nav__links {
     display: flex;
-    gap: 32px;
+    gap: 24px;
     margin: 0 0 0 auto;
     padding: 0;
     list-style: none;
@@ -144,9 +145,9 @@ a {
     white-space: nowrap;
 }
 
-/* 32px between pills, matching the gap between the section links. */
+/* 24px before Resume, matching the gap between the section links. */
 .nav .button {
-    margin: 0 0 0 32px;
+    margin: 0 0 0 24px;
 }
 
 /* Phones: DJG on the left, Resume on the right. */
@@ -155,29 +156,24 @@ a {
     .nav .button { margin-left: auto; }
 }
 
-/* Nav items (Work, About, Resume): a transparent pill at rest that fills blue
-   and glows on hover and keyboard focus, so nothing shifts. */
+/* Nav items (Work, About, Resume): plain text; a 1px white underline,
+   6px below the text, fades in on hover and keyboard focus. */
 .nav__links a,
 .button {
     flex: none;
-    display: inline-block;
-    padding: 8px 16px;
-    background: transparent;
     color: var(--text);
     font-size: 0.875rem;
     font-weight: 500;
-    text-decoration: none;
-    border-radius: 999px;
-    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 0.2s;
 }
 
 .nav__links a:hover,
 .nav__links a:focus-visible,
 .button:hover,
 .button:focus-visible {
-    background: var(--blue);
-    color: var(--text);
-    box-shadow: 0 0 22px 3px rgba(10, 60, 255, 0.85);
+    text-decoration-color: var(--text);
 }
 
 /* =============================================================================
@@ -247,47 +243,38 @@ a {
     border-radius: 12px;
 }
 
-/* Overview: heading and intro on the left, details on the right. */
-.overview {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 32px 48px;
+#rap-wizards h2 {
+    margin-bottom: 16px;
 }
 
-/* The text column fills the row up to the details, so the H2 line has room. */
-.overview > :first-child {
-    flex: 1;
-}
-
-.overview p {
-    margin: 0;
-}
-
-@media (max-width: 899px) {
-    .overview { flex-direction: column; }
-}
-
+/* Details: one row of four label-over-value items; two per row on phones. */
 .details {
     display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 8px 24px;
-    margin: 0;
+    grid-template-columns: repeat(4, max-content);
+    gap: 16px 32px;
+    margin: 0 0 24px;
     font-weight: 500;
-    font-size: 13px;
 }
 
-/* Each row's wrapper drops out so dt and dd sit in the grid's columns. */
+@media (max-width: 639px) {
+    .details { grid-template-columns: repeat(2, max-content); }
+}
+
 .details div {
-    display: contents;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .details dt {
+    font-size: 13px;
     color: var(--text-subtle);
 }
 
 .details dd {
     margin: 0;
+    font-size: 14px;
+    color: var(--text);
 }
 
 /* Breakdown cards: one row on desktop. */
