@@ -315,20 +315,144 @@ a {
    Rap Wizards
    ========================================================================== */
 
-/* 64px before the rule, and the H3's own 48px after it. */
-.breakdown {
-    margin-top: 64px;
-    border-top: 1px solid var(--rule);
-}
-
 .media-placeholder {
     aspect-ratio: 16 / 9;
     background: var(--rule);
-    margin: 32px 0 0;
 }
 
-h3 + .media-placeholder {
-    margin-top: 0;
+/* Overview: text and details on the left, media on the right. */
+.overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+@media (max-width: 899px) {
+    .overview {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+.details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    margin: 24px 0 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+/* Each row's wrapper drops out so dt and dd sit in the grid's columns. */
+.details div {
+    display: contents;
+}
+
+.details dt {
+    color: var(--label);
+}
+
+.details dd {
+    margin: 0;
+}
+
+/* Breakdown cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (max-width: 1023px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 639px) {
+    .cards { grid-template-columns: 1fr; }
+}
+
+.card {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.card__thumb {
+    aspect-ratio: 16 / 9;
+    margin: 0 0 16px;
+    background: var(--rule);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+}
+
+.card:hover .card__thumb,
+.card:focus-visible .card__thumb {
+    border-color: var(--accent);
+}
+
+.card__title {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.card__summary {
+    margin: 0 0 16px;
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+.card__cta {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+/* =============================================================================
+   Case study pages
+   ========================================================================== */
+
+.text-link {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+    text-decoration: underline;
+}
+
+.case__back {
+    margin: 0 0 24px;
+}
+
+/* Same size as the homepage H2. */
+.case h1 {
+    margin: 0 0 32px;
+    font-size: clamp(24px, 2.5vw, 32px);
+    line-height: 1.1;
+}
+
+.case__media {
+    max-width: 960px;
+}
+
+.case h2 {
+    margin: 48px 0 8px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.25;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.case__next {
+    margin: 48px 0 0;
 }
 
 /* =============================================================================
