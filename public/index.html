@@ -46,170 +46,145 @@
         </nav>
     </header>
 
-    <!--
-        Every top-level section has four stacked layers, back to front:
-        background, mid, content, foreground. data-depth is reserved for
-        later effects. The content layer (data-depth="0") is never transformed.
-    -->
     <main>
         <section class="section" id="home" aria-labelledby="home-title">
-            <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
-            <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
-            <div class="layer layer--content" data-depth="0">
-                <p class="hero__label">Game designer</p>
-                <h1 id="home-title">Dylan James Gordon</h1>
-                <p class="hero__tagline">Specializing in systems and technical design.</p>
-                <div class="hero__actions">
-                    <a class="button" href="#rap-wizards">View Rap Wizards</a>
-                    <ul class="hero__links" aria-label="Contact">
-                        <li><a href="mailto:dylanjamesgordon15@gmail.com">Email</a></li>
-                        <li><a href="https://www.linkedin.com/in/dylanjamesgordon/">LinkedIn</a></li>
-                        <li><a href="https://github.com/DylanJamesGordon">GitHub</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="layer layer--fg" data-depth="1.2" aria-hidden="true"></div>
-        </section>
-
-        <section class="section" id="rap-wizards" aria-labelledby="rap-wizards-title">
-            <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
-            <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
-            <div class="layer layer--content" data-depth="0">
-                <div class="intro">
-                    <p class="section-label" aria-hidden="true">01 / Rap Wizards</p>
-                    <h2 id="rap-wizards-title">Rap Wizards</h2>
-                    <p>Placeholder intro text.</p>
-                    <div class="media-placeholder" role="img" aria-label="Rap Wizards media placeholder"></div>
-                </div>
-
-                <article class="breakdown" id="rewards" aria-labelledby="rewards-title">
-                    <h3 id="rewards-title">Rewards and Progression</h3>
-                    <div class="media-placeholder" role="img" aria-label="Rewards and Progression media placeholder"></div>
-                    <h4>Goal</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What I Built</h4>
-                    <p>Placeholder text.</p>
-                    <h4>Why</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What the Data Showed</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What Changed</h4>
-                    <p>Placeholder text.</p>
-                </article>
-
-                <article class="breakdown" id="boss" aria-labelledby="boss-title">
-                    <h3 id="boss-title">Boss Fight</h3>
-                    <div class="media-placeholder" role="img" aria-label="Boss Fight media placeholder"></div>
-                    <h4>Goal</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What I Built</h4>
-                    <p>Placeholder text.</p>
-                    <h4>Why</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What the Data Showed</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What Changed</h4>
-                    <p>Placeholder text.</p>
-                </article>
-
-                <article class="breakdown" id="enemy-ai" aria-labelledby="enemy-ai-title">
-                    <h3 id="enemy-ai-title">Enemy AI</h3>
-                    <div class="media-placeholder" role="img" aria-label="Enemy AI media placeholder"></div>
-                    <h4>Goal</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What I Built</h4>
-                    <p>Placeholder text.</p>
-                    <h4>Why</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What the Data Showed</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What Changed</h4>
-                    <p>Placeholder text.</p>
-                </article>
-
-                <article class="breakdown" id="level" aria-labelledby="level-title">
-                    <h3 id="level-title">Map and Level Layout</h3>
-                    <div class="media-placeholder" role="img" aria-label="Map and Level Layout media placeholder"></div>
-                    <h4>Goal</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What I Built</h4>
-                    <p>Placeholder text.</p>
-                    <h4>Why</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What the Data Showed</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What Changed</h4>
-                    <p>Placeholder text.</p>
-                </article>
-
-                <article class="breakdown" id="ux" aria-labelledby="ux-title">
-                    <h3 id="ux-title">UX Testing and Data</h3>
-                    <div class="media-placeholder" role="img" aria-label="UX Testing and Data media placeholder"></div>
-                    <h4>Goal</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What I Built</h4>
-                    <p>Placeholder text.</p>
-                    <h4>Why</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What the Data Showed</h4>
-                    <p>Placeholder text.</p>
-                    <h4>What Changed</h4>
-                    <p>Placeholder text.</p>
-                </article>
-            </div>
-            <div class="layer layer--fg" data-depth="1.2" aria-hidden="true"></div>
-        </section>
-
-        <section class="section" id="about" aria-labelledby="about-title">
-            <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
-            <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
-            <div class="layer layer--content" data-depth="0">
-                <p class="section-label" aria-hidden="true">02 / About</p>
-                <h2 id="about-title">About</h2>
-                <div class="about__intro">
-                    <img class="about__photo" src="headshot.webp" width="960" height="1200" alt="Dylan James Gordon">
-                    <div>
-                        <p>Placeholder bio.</p>
-                        <ul class="tags" aria-label="Skills">
-                            <li>Unreal Engine 5</li>
-                            <li>Blueprints</li>
-                            <li>C++</li>
-                            <li>Unity</li>
-                            <li>Maya</li>
-                            <li>Jira</li>
-                            <li>Excel/Google Sheets</li>
-                        </ul>
-                    </div>
-                </div>
-                <h3>Experience</h3>
-                <ul class="experience">
-                    <li>
-                        <h4>studio\Blu</h4>
-                        <p>Placeholder role and dates.</p>
-                    </li>
-                    <li>
-                        <h4>Curious Media</h4>
-                        <p>Internship. Placeholder role and dates.</p>
-                    </li>
-                </ul>
-            </div>
-            <div class="layer layer--fg" data-depth="1.2" aria-hidden="true"></div>
-        </section>
-
-        <section class="section" id="contact" aria-labelledby="contact-title">
-            <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
-            <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
-            <div class="layer layer--content" data-depth="0">
-                <p class="section-label" aria-hidden="true">03 / Contact</p>
-                <h2 id="contact-title">Contact</h2>
-                <p>Placeholder text.</p>
-                <ul class="links">
+            <p class="hero__label">Game designer</p>
+            <h1 id="home-title">Dylan James Gordon</h1>
+            <p class="hero__tagline">Specializing in systems and technical design.</p>
+            <div class="hero__actions">
+                <a class="button" href="#rap-wizards">View Rap Wizards</a>
+                <ul class="hero__links" aria-label="Contact">
                     <li><a href="mailto:dylanjamesgordon15@gmail.com">Email</a></li>
                     <li><a href="https://www.linkedin.com/in/dylanjamesgordon/">LinkedIn</a></li>
                     <li><a href="https://github.com/DylanJamesGordon">GitHub</a></li>
                 </ul>
             </div>
-            <div class="layer layer--fg" data-depth="1.2" aria-hidden="true"></div>
+        </section>
+
+        <section class="section" id="rap-wizards" aria-labelledby="rap-wizards-title">
+            <div class="intro">
+                <p class="section-label" aria-hidden="true">01 / Rap Wizards</p>
+                <h2 id="rap-wizards-title">Rap Wizards</h2>
+                <p>Placeholder intro text.</p>
+                <div class="media-placeholder" role="img" aria-label="Rap Wizards media placeholder"></div>
+            </div>
+
+            <article class="breakdown" id="rewards" aria-labelledby="rewards-title">
+                <h3 id="rewards-title">Rewards and Progression</h3>
+                <div class="media-placeholder" role="img" aria-label="Rewards and Progression media placeholder"></div>
+                <h4>Goal</h4>
+                <p>Placeholder text.</p>
+                <h4>What I Built</h4>
+                <p>Placeholder text.</p>
+                <h4>Why</h4>
+                <p>Placeholder text.</p>
+                <h4>What the Data Showed</h4>
+                <p>Placeholder text.</p>
+                <h4>What Changed</h4>
+                <p>Placeholder text.</p>
+            </article>
+
+            <article class="breakdown" id="boss" aria-labelledby="boss-title">
+                <h3 id="boss-title">Boss Fight</h3>
+                <div class="media-placeholder" role="img" aria-label="Boss Fight media placeholder"></div>
+                <h4>Goal</h4>
+                <p>Placeholder text.</p>
+                <h4>What I Built</h4>
+                <p>Placeholder text.</p>
+                <h4>Why</h4>
+                <p>Placeholder text.</p>
+                <h4>What the Data Showed</h4>
+                <p>Placeholder text.</p>
+                <h4>What Changed</h4>
+                <p>Placeholder text.</p>
+            </article>
+
+            <article class="breakdown" id="enemy-ai" aria-labelledby="enemy-ai-title">
+                <h3 id="enemy-ai-title">Enemy AI</h3>
+                <div class="media-placeholder" role="img" aria-label="Enemy AI media placeholder"></div>
+                <h4>Goal</h4>
+                <p>Placeholder text.</p>
+                <h4>What I Built</h4>
+                <p>Placeholder text.</p>
+                <h4>Why</h4>
+                <p>Placeholder text.</p>
+                <h4>What the Data Showed</h4>
+                <p>Placeholder text.</p>
+                <h4>What Changed</h4>
+                <p>Placeholder text.</p>
+            </article>
+
+            <article class="breakdown" id="level" aria-labelledby="level-title">
+                <h3 id="level-title">Map and Level Layout</h3>
+                <div class="media-placeholder" role="img" aria-label="Map and Level Layout media placeholder"></div>
+                <h4>Goal</h4>
+                <p>Placeholder text.</p>
+                <h4>What I Built</h4>
+                <p>Placeholder text.</p>
+                <h4>Why</h4>
+                <p>Placeholder text.</p>
+                <h4>What the Data Showed</h4>
+                <p>Placeholder text.</p>
+                <h4>What Changed</h4>
+                <p>Placeholder text.</p>
+            </article>
+
+            <article class="breakdown" id="ux" aria-labelledby="ux-title">
+                <h3 id="ux-title">UX Testing and Data</h3>
+                <div class="media-placeholder" role="img" aria-label="UX Testing and Data media placeholder"></div>
+                <h4>Goal</h4>
+                <p>Placeholder text.</p>
+                <h4>What I Built</h4>
+                <p>Placeholder text.</p>
+                <h4>Why</h4>
+                <p>Placeholder text.</p>
+                <h4>What the Data Showed</h4>
+                <p>Placeholder text.</p>
+                <h4>What Changed</h4>
+                <p>Placeholder text.</p>
+            </article>
+        </section>
+
+        <section class="section" id="about" aria-labelledby="about-title">
+            <p class="section-label" aria-hidden="true">02 / About</p>
+            <h2 id="about-title">About</h2>
+            <div class="about__intro">
+                <img class="about__photo" src="headshot.webp" width="960" height="1200" alt="Dylan James Gordon">
+                <div>
+                    <p>Placeholder bio.</p>
+                    <ul class="tags" aria-label="Skills">
+                        <li>Unreal Engine 5</li>
+                        <li>Blueprints</li>
+                        <li>C++</li>
+                        <li>Unity</li>
+                        <li>Maya</li>
+                        <li>Jira</li>
+                        <li>Excel/Google Sheets</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>Experience</h3>
+            <ul class="experience">
+                <li>
+                    <h4>studio\Blu</h4>
+                    <p>Placeholder role and dates.</p>
+                </li>
+                <li>
+                    <h4>Curious Media</h4>
+                    <p>Internship. Placeholder role and dates.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <p class="section-label" aria-hidden="true">03 / Contact</p>
+            <h2 id="contact-title">Contact</h2>
+            <p>Placeholder text.</p>
+            <ul class="links">
+                <li><a href="mailto:dylanjamesgordon15@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/dylanjamesgordon/">LinkedIn</a></li>
+                <li><a href="https://github.com/DylanJamesGordon">GitHub</a></li>
+            </ul>
         </section>
     </main>
 </body>

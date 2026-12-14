@@ -238,36 +238,13 @@ a {
 }
 
 /* =============================================================================
-   Sections and their four layers
+   Sections
    ========================================================================== */
 
+/* Rules run full width; the side padding keeps content on the nav's container edge. */
 .section {
-    position: relative;
-    isolation: isolate;
+    padding: 96px max(var(--edge), calc((100% - var(--content-width)) / 2 + var(--edge)));
     border-bottom: 1px solid var(--rule);
-}
-
-/* Decorative layers fill the section behind and in front of the content. */
-.layer--bg,
-.layer--mid,
-.layer--fg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.layer--bg  { z-index: 0; }
-.layer--mid { z-index: 1; }
-.layer--fg  { z-index: 3; }
-
-/* The content layer is never transformed. */
-.layer--content {
-    position: relative;
-    z-index: 2;
-    transform: none !important;
-    max-width: var(--content-width);
-    margin: 0 auto;
-    padding: 96px var(--edge);
 }
 
 .hero__label {
@@ -422,18 +399,3 @@ a {
     html { scroll-behavior: smooth; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-
-    /* Depth layers stay put. */
-    [data-depth] {
-        transform: none !important;
-    }
-}
