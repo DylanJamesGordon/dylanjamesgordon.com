@@ -275,14 +275,22 @@ a {
     color: var(--text-muted);
 }
 
-.hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px 32px;
+#home {
+    padding-bottom: 48px;
 }
 
-.hero__links {
+#home .hero__tagline {
+    margin-bottom: 16px;
+}
+
+.hero__intro {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* Plain monospace link rows: About's contact links and the footer's. */
+.links,
+.footer__links {
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
@@ -290,25 +298,22 @@ a {
     padding: 0;
     list-style: none;
     font-family: var(--font-mono);
-    font-size: 13px;
-}
-
-.hero__links a {
-    text-decoration: none;
-}
-
-.hero__links a:hover,
-.hero__links a:focus-visible {
-    text-decoration: underline;
 }
 
 .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    margin: 32px 0 0;
-    padding: 0;
-    list-style: none;
+    font-size: 14px;
+}
+
+.links a,
+.footer__links a {
+    text-decoration: none;
+}
+
+.links a:hover,
+.links a:focus-visible,
+.footer__links a:hover,
+.footer__links a:focus-visible {
+    text-decoration: underline;
 }
 
 /* =============================================================================
@@ -321,18 +326,21 @@ a {
 }
 
 /* Overview: text and details on the left, media on the right. */
+/* 12-column grid: text spans 5, media spans 7. */
 .overview {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
     align-items: start;
 }
 
+.overview > :first-child { grid-column: span 5; }
+.overview > :last-child  { grid-column: span 7; }
+
 @media (max-width: 899px) {
-    .overview {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
+    .overview { grid-template-columns: minmax(0, 1fr); }
+    .overview > :first-child,
+    .overview > :last-child { grid-column: auto; }
 }
 
 .details {
@@ -519,6 +527,11 @@ a {
    ========================================================================== */
 
 .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
     padding: 32px var(--gutter);
     font-family: var(--font-mono);
     font-size: 13px;
