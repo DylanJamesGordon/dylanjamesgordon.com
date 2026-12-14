@@ -226,7 +226,23 @@ a {
 }
 
 #home {
+    position: relative;
     padding-block: 48px;
+}
+
+/* Light cycle game: right 58% of the content container, full hero height. */
+.tron {
+    position: absolute;
+    top: 0;
+    right: var(--gutter);
+    display: block;
+    width: calc((100% - 2 * var(--gutter)) * 0.58);
+    height: 100%;
+}
+
+/* Below 1024px the tagline would run into it. */
+@media (max-width: 1023px) {
+    .tron { display: none; }
 }
 
 #home .hero__tagline {
