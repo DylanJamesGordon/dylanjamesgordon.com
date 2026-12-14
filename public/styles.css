@@ -132,6 +132,15 @@ a {
     font-size: 1rem;
 }
 
+/* Homepage only: the H1 wrapping the name, with no styling of its own. */
+.nav__title {
+    display: flex;
+    flex: none;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
 .nav__links {
     display: flex;
     gap: 24px;
@@ -223,14 +232,6 @@ a {
     margin: 0 0 32px;
     font-size: 18px;
     color: var(--text-muted);
-}
-
-#home {
-    padding-block: 48px;
-}
-
-#home .hero__tagline {
-    margin-bottom: 0;
 }
 
 /* Plain monospace link row in the footer. */
