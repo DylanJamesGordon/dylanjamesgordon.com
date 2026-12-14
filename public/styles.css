@@ -267,33 +267,8 @@ a {
     color: var(--text-muted);
 }
 
-/* Full-bleed hero: image (or fallback color), dark overlay, text centered vertically. */
 #home {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 480px;
-    height: calc(100vh - var(--nav-height) - 1px);
-    height: calc(100svh - var(--nav-height) - 1px);
-    padding-block: 64px;
-    background: #3E5275 url("/images/hero.jpg") center / cover no-repeat;
-}
-
-#home::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: rgba(20, 27, 44, 0.55);
-}
-
-/* Cream on the overlay in both themes. */
-#home,
-#home .hero__label,
-#home .hero__tagline {
-    color: #EDE6D6;
+    padding-block: 48px;
 }
 
 #home .hero__tagline {
@@ -378,22 +353,18 @@ a {
 /* Breakdown cards: one row on desktop. */
 .cards {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
     margin: 48px 0 0;
     padding: 0;
     list-style: none;
 }
 
-@media (max-width: 1279px) {
-    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 599px) {
+@media (max-width: 639px) {
     .cards { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -498,15 +469,20 @@ a {
     .about { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Headshot left, bio right; stacked on phones. */
 .about__intro {
     display: flex;
     align-items: flex-start;
     gap: 32px;
 }
 
+@media (max-width: 639px) {
+    .about__intro { flex-direction: column; }
+}
+
 .about__photo {
     flex: none;
-    width: 8rem;
+    width: 160px;
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
