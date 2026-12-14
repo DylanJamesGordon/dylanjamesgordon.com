@@ -76,7 +76,6 @@ h2 {
     gap: 12px;
     line-height: 1.1;
     margin: 0 0 24px;
-    text-shadow: 0 6px 24px rgba(10, 60, 255, 0.6);
 }
 
 /* A 1px blue line fills the rest of the row after each H2. */
@@ -131,7 +130,6 @@ a {
 .nav__mark {
     flex: none;
     font-size: 1rem;
-    text-decoration: none;
 }
 
 .nav__links {
@@ -156,24 +154,46 @@ a {
     .nav .button { margin-left: auto; }
 }
 
-/* Nav items (Work, About, Resume): plain text; a 1px white underline,
-   6px below the text, fades in on hover and keyboard focus. */
+/* Nav items (Work, About, Resume). Hover behavior comes from .link. */
 .nav__links a,
 .button {
     flex: none;
-    color: var(--text);
     font-size: 0.875rem;
     font-weight: 500;
-    text-decoration: underline 1px transparent;
-    text-underline-offset: 6px;
-    transition: text-decoration-color 0.2s;
 }
 
-.nav__links a:hover,
-.nav__links a:focus-visible,
-.button:hover,
-.button:focus-visible {
-    text-decoration-color: var(--text);
+/* Shared text-link style, used by every text link on every page: no
+   decoration at rest; on hover and keyboard focus a 1px blue line with a
+   glow fades in 6px below the text baseline (baseline sits ~1.12em down). */
+.link {
+    position: relative;
+    display: inline-block;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(1.12em + 6px);
+    height: 1px;
+    background: #0A3CFF;
+    box-shadow: 0 4px 12px rgba(10, 60, 255, 0.8);
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+    opacity: 1;
+}
+
+/* The line and glow show focus, so the default outline is hidden. */
+.link:focus-visible {
+    outline: none;
 }
 
 /* =============================================================================
@@ -222,15 +242,6 @@ a {
     padding: 0;
     list-style: none;
     font-weight: 500;
-}
-
-.footer__links a {
-    text-decoration: none;
-}
-
-.footer__links a:hover,
-.footer__links a:focus-visible {
-    text-decoration: underline;
 }
 
 /* =============================================================================
@@ -352,12 +363,6 @@ a {
 .text-link {
     font-weight: 500;
     font-size: 13px;
-    text-decoration: none;
-}
-
-.text-link:hover,
-.text-link:focus-visible {
-    text-decoration: underline;
 }
 
 .case__back {
