@@ -21,18 +21,24 @@
     <meta property="og:image:alt" content="Dylan James Gordon, Game Designer">
     <meta name="twitter:card" content="summary_large_image">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=IBM+Plex+Mono&family=Unbounded:wght@900&display=swap">
     <link rel="stylesheet" href="styles.css">
+    <!-- Sets the theme before first paint, then wires up the toggle. -->
+    <script src="theme.js"></script>
 </head>
 
 <body>
     <header class="nav">
         <nav class="nav__inner" aria-label="Sections">
-            <a class="nav__name" href="#home">Dylan James Gordon</a>
+            <a class="nav__mark" href="#home" aria-label="Dylan James Gordon, back to top">DJG</a>
             <ul class="nav__links">
                 <li><a href="#rap-wizards">Rap Wizards</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button class="theme-toggle" type="button" hidden>Dark</button>
             <a class="button" href="resume.pdf" download="Dylan James Gordon Resume.pdf">Resume</a>
         </nav>
     </header>
@@ -66,6 +72,7 @@
             <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
             <div class="layer layer--content" data-depth="0">
                 <div class="intro">
+                    <p class="section-label" aria-hidden="true">01 / Rap Wizards</p>
                     <h2 id="rap-wizards-title">Rap Wizards</h2>
                     <p>Placeholder intro text.</p>
                     <div class="media-placeholder" role="img" aria-label="Rap Wizards media placeholder"></div>
@@ -153,6 +160,7 @@
             <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
             <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
             <div class="layer layer--content" data-depth="0">
+                <p class="section-label" aria-hidden="true">02 / About</p>
                 <h2 id="about-title">About</h2>
                 <div class="about__intro">
                     <img class="about__photo" src="headshot.webp" width="960" height="1200" alt="Dylan James Gordon">
@@ -188,6 +196,7 @@
             <div class="layer layer--bg" data-depth="0.2" aria-hidden="true"></div>
             <div class="layer layer--mid" data-depth="0.5" aria-hidden="true"></div>
             <div class="layer layer--content" data-depth="0">
+                <p class="section-label" aria-hidden="true">03 / Contact</p>
                 <h2 id="contact-title">Contact</h2>
                 <p>Placeholder text.</p>
                 <ul class="links">
