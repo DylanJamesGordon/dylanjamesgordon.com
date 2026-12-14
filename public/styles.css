@@ -109,16 +109,16 @@ h2,
 }
 
 h1 {
-    font-size: clamp(40px, 6vw, 80px);
+    font-size: clamp(32px, 3.5vw, 52px);
     line-height: 1.05;
     margin: 0;
 }
 
 /* Space above an H2 comes from the section padding. */
 h2 {
-    font-size: clamp(32px, 4vw, 48px);
+    font-size: clamp(24px, 2.5vw, 32px);
     line-height: 1.1;
-    margin: 0 0 32px;
+    margin: 0 0 24px;
 }
 
 h3,
@@ -128,9 +128,9 @@ h4 {
 }
 
 h3 {
-    font-size: 28px;
+    font-size: 22px;
     line-height: 1.25;
-    margin: 64px 0 24px;
+    margin: 48px 0 24px;
 }
 
 h4 {
@@ -253,7 +253,7 @@ a {
 
 /* Rules run full width; the side padding keeps content on the nav's container edge. */
 .section {
-    padding: 96px var(--gutter);
+    padding: 64px var(--gutter);
     border-bottom: 1px solid var(--rule);
 }
 
@@ -266,11 +266,11 @@ a {
 
 /* The hero name, and the 404 heading, which reuses the hero classes. */
 .hero__label + h1 {
-    margin: 0 0 24px;
+    margin: 0 0 16px;
 }
 
 .hero__tagline {
-    margin: 0 0 48px;
+    margin: 0 0 32px;
     font-size: 18px;
     color: var(--text-muted);
 }
@@ -315,7 +315,7 @@ a {
    Rap Wizards
    ========================================================================== */
 
-/* 64px before the rule, and the H3's own 64px after it. */
+/* 64px before the rule, and the H3's own 48px after it. */
 .breakdown {
     margin-top: 64px;
     border-top: 1px solid var(--rule);
