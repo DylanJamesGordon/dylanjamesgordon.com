@@ -54,7 +54,7 @@ p {
     max-width: var(--measure);
 }
 
-/* Heavy weight for the name, the DJG mark, and titles. */
+/* Heavy weight for the name, the Dylan James Gordon mark, and titles. */
 h1,
 h2,
 .nav__mark {
@@ -169,7 +169,7 @@ a {
     margin: 0 0 0 24px;
 }
 
-/* Phones: DJG on the left, Resume on the right. */
+/* Phones: Dylan James Gordon on the left, Resume on the right. */
 @media (max-width: 767px) {
     .nav__links { display: none; }
     .nav .button { margin-left: auto; }
@@ -235,7 +235,7 @@ a {
     color: var(--text-subtle);
 }
 
-/* The hero name, and the 404 heading, which reuses the hero classes. */
+/* The 404 page heading, which reuses the hero classes. */
 .hero__label + h1 {
     margin: 0 0 16px;
 }
