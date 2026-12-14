@@ -84,7 +84,7 @@ h1, h2, h3, h4 {
     line-height: 1.2;
 }
 
-/* Spacing scale: 8, 16, 24, 32, 48, 64, 96px. Browser defaults are replaced. */
+/* Spacing scale: 4 (small elements only), 8, 16, 24, 32, 48, 64, 96px. Browser defaults are replaced. */
 p, ul, h3, h4 {
     margin: 0 0 16px;
 }
@@ -182,8 +182,6 @@ a {
     list-style: none;
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    /* Resume stays visible at every width; the section links scroll if needed. */
-    overflow-x: auto;
     white-space: nowrap;
 }
 
@@ -219,6 +217,12 @@ a {
 
 .nav .button {
     margin: 0 0 0 16px;
+}
+
+/* Phones: DJG on the left, toggle and Resume on the right. */
+@media (max-width: 767px) {
+    .nav__links { display: none; }
+    .theme-toggle { margin-left: auto; }
 }
 
 .button {
@@ -375,7 +379,7 @@ a {
 }
 
 .tags li {
-    padding: 0 8px;
+    padding: 4px 8px;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     font-family: var(--font-mono);
