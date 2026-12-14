@@ -254,7 +254,8 @@ a {
     color: var(--accent);
 }
 
-#home h1 {
+/* The hero name, and the 404 heading, which reuses the hero classes. */
+.hero__label + h1 {
     margin: 0 0 24px;
 }
 
