@@ -254,6 +254,10 @@ h2::after {
     outline: none;
 }
 
+.button {
+    border-color: var(--accent);
+}
+
 .text-link {
     font-weight: 500;
     font-size: var(--text-xs);
@@ -407,20 +411,24 @@ h2::after {
 
 .details {
     display: grid;
-    grid-template-columns: repeat(5, max-content);
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
     gap: var(--space-3) var(--space-5);
     margin: 0 0 var(--space-4);
     font-weight: 500;
 }
 
 @media (max-width: 639px) {
-    .details { grid-template-columns: repeat(2, max-content); }
+    .details {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, max-content);
+    }
 }
 
 .details div {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-2);
 }
 
 .details dt {
