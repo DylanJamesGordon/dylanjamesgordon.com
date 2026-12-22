@@ -1,5 +1,3 @@
-# Deploys the static site in public/ to GitHub Pages.
-# The Node server (index.js) is ignored here; it runs on Render/AWS.
 name: Deploy to GitHub Pages
 
 on:

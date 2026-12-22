@@ -6,76 +6,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Page not found — Dylan James Gordon</title>
     <meta name="robots" content="noindex">
+    <!-- Paths are root-relative because this page is served at any bad URL. -->
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <!-- Root-relative paths, since this page is served at whatever bad URL was requested. -->
-    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face {
-            font-family: "Geist";
-            font-weight: 100 900;
-            font-display: swap;
-            src: url("/fonts/geist.woff2") format("woff2");
-        }
 
-        :root {
-            color-scheme: dark;
-            --ink: #eef5f6;
-            --ink-dim: #9fb3b6;
-            --hairline: rgb(238 243 246 / 22%);
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            min-height: 100svh;
-            display: grid;
-            place-items: center;
-            padding: 2rem;
-            background: #101619;
-            color: var(--ink);
-            font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            text-align: center;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(2rem, 6vw, 3.5rem);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
-
-        p {
-            margin: 0.75rem 0 0;
-            color: var(--ink-dim);
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 2rem;
-            padding: 0.6rem 1.1rem;
-            border: 1px solid var(--hairline);
-            border-radius: 999px;
-            color: var(--ink);
-            text-decoration: none;
-            transition: background-color 0.15s;
-        }
-
-        a:hover,
-        a:focus-visible {
-            background: rgb(238 243 246 / 10%);
-        }
-    </style>
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/script.js"></script>
 </head>
 
 <body>
-    <main>
+    <header class="nav">
+        <nav class="nav__inner" aria-label="Sections">
+            <a class="nav__mark link" href="/" aria-label="Dylan James Gordon, home">Dylan James Gordon</a>
+            <ul class="nav__links">
+                <li><a class="link" href="/#rap-wizards">Work</a></li>
+                <li><a class="link" href="/#about">About</a></li>
+            </ul>
+            <a class="nav__resume link" href="/resume.pdf">Resume</a>
+        </nav>
+    </header>
+
+    <main class="section">
+        <p class="error__label">Error 404</p>
         <h1>Page not found</h1>
-        <p>That page doesn't exist, or it moved.</p>
-        <a href="/">Back home</a>
+        <p class="error__message">This page doesn't exist.</p>
+        <a class="text-link link" href="/">Back to Home</a>
     </main>
+    <footer class="footer">
+        <p>© 2026 Dylan James Gordon</p>
+        <ul class="footer__links" aria-label="Contact">
+            <li><a class="link" href="mailto:dylanjamesgordon15@gmail.com">Email</a></li>
+            <li><a class="link" href="https://www.linkedin.com/in/dylanjamesgordon/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a class="link" href="https://github.com/DylanJamesGordon" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+    </footer>
+
+    <dialog class="resume-overlay" aria-label="Resume">
+        <div class="resume-overlay__bar">
+            <a class="text-link link" href="/resume.pdf" download="Dylan James Gordon Resume.pdf">Download PDF</a>
+            <button class="resume-overlay__close link" type="button" aria-label="Close" autofocus>×</button>
+        </div>
+        <iframe class="resume-overlay__frame" title="Resume"></iframe>
+    </dialog>
 </body>
 
 </html>

@@ -5,107 +5,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dylan James Gordon — Game Designer</title>
-    <meta name="description" content="Game designer and developer. New site in progress.">
+    <meta name="description" content="Game designer specializing in systems and technical design. Featuring Rap Wizards, a solo roguelite in Unreal Engine 5.8.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="canonical" href="https://dylanjamesgordon.com/">
 
-    <!-- Link previews (LinkedIn, Discord, iMessage, X, etc.) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dylanjamesgordon.com/">
     <meta property="og:title" content="Dylan James Gordon — Game Designer">
-    <meta property="og:description" content="Game designer and developer.">
-    <meta property="og:image" content="https://dylanjamesgordon.com/og-image.png">
+    <meta property="og:description" content="Game designer specializing in systems and technical design. Featuring Rap Wizards, a solo roguelite in Unreal Engine 5.8.">
+    <meta property="og:image" content="https://dylanjamesgordon.com/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Dylan James Gordon, Game Designer">
+    <meta property="og:image:alt" content="Dylan James Gordon, Game Designer, over Rap Wizards gameplay">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face {
-            font-family: "Geist";
-            font-weight: 100 900;
-            font-display: swap;
-            src: url("fonts/geist.woff2") format("woff2");
-        }
 
-        :root {
-            color-scheme: dark;
-            --ink: #eef5f6;
-            --ink-dim: #9fb3b6;
-            --hairline: rgb(238 243 246 / 22%);
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            min-height: 100svh;
-            display: grid;
-            place-items: center;
-            padding: 2rem;
-            background: #101619;
-            color: var(--ink);
-            font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            text-align: center;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(2rem, 6vw, 3.5rem);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
-
-        .role {
-            margin: 0.5rem 0 0;
-            color: var(--ink-dim);
-            font-size: 1rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .status {
-            margin: 2.5rem 0 0;
-            color: var(--ink-dim);
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
-        }
-
-        nav a {
-            padding: 0.6rem 1.1rem;
-            border: 1px solid var(--hairline);
-            border-radius: 999px;
-            color: var(--ink);
-            text-decoration: none;
-            transition: background-color 0.15s;
-        }
-
-        nav a:hover,
-        nav a:focus-visible {
-            background: rgb(238 243 246 / 10%);
-        }
-    </style>
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/script.js"></script>
 </head>
 
 <body>
-    <main>
-        <h1>Dylan James Gordon</h1>
-        <p class="role">Game Designer</p>
-        <p class="status">New site in progress.</p>
-        <nav aria-label="Links">
-            <a href="resume.pdf">Resume</a>
-            <a href="https://www.linkedin.com/in/dylanjamesgordon/">LinkedIn</a>
-            <a href="mailto:dylanjamesgordon15@gmail.com">Email</a>
+    <header class="nav">
+        <nav class="nav__inner" aria-label="Sections">
+            <h1 class="nav__title"><a class="nav__mark link" href="#top" aria-label="Dylan James Gordon, back to top">Dylan James Gordon</a></h1>
+            <ul class="nav__links">
+                <li><a class="link" href="#rap-wizards">Work</a></li>
+                <li><a class="link" href="#about">About</a></li>
+            </ul>
+            <a class="nav__resume link" href="/resume.pdf">Resume</a>
         </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="intro">
+                <p class="intro__title">Hi, I'm Dylan!</p>
+                <p class="intro__text">I'm a game designer who loves systems and technical design, but I enjoy every side of making games. I also have experience in programming, 3D modeling, animation, web development, and project management. Below is some of my best work, finished and in progress, with more on the way.</p>
+            </div>
+
+            <div class="trailer">
+                <canvas class="trailer__glow" width="64" height="36" aria-hidden="true"></canvas>
+                <video class="trailer__video" poster="/media/trailer-poster.jpg" autoplay muted loop playsinline aria-label="Rap Wizards gameplay trailer: combat, enemy AI and the boss fight">
+                    <source src="/media/trailer-mobile.mp4" type="video/mp4" media="(max-width: 1023px)">
+                    <source src="/media/trailer.mp4" type="video/mp4" media="(min-width: 1024px)">
+                </video>
+            </div>
+        </div>
+
+        <section class="section" id="rap-wizards" aria-labelledby="work-title">
+            <h2 id="work-title">Work</h2>
+            <h3 class="project-title">Rap Wizards</h3>
+            <dl class="details">
+                <div><dt>Role</dt><dd>Solo Developer</dd></div>
+                <div><dt>Engine</dt><dd>Unreal Engine 5.8</dd></div>
+                <div><dt>Genre</dt><dd>Roguelite</dd></div>
+                <div><dt>Status</dt><dd>Playable Prototype</dd></div>
+            </dl>
+            <p>Rap Wizards is a top-down, twin-stick roguelite I'm building solo in Unreal Engine 5.8, where rival gangs draw their magic from a pantheon of rap gods. It's a playable prototype with core combat, enemy AI, and a boss fight in place, and progression designed and in development.</p>
+
+            <div class="carousel">
+                <div class="carousel__bar" hidden>
+                    <div class="carousel__tabs" role="tablist" aria-label="Rap Wizards breakdowns">
+                        <button class="carousel__tab text-link link" type="button" role="tab" id="tab-combat-and-spells" aria-controls="panel-combat-and-spells" aria-selected="true" tabindex="0">Combat and Spells</button>
+                        <button class="carousel__tab text-link link" type="button" role="tab" id="tab-enemy-ai" aria-controls="panel-enemy-ai" aria-selected="false" tabindex="-1">Enemy AI</button>
+                        <button class="carousel__tab text-link link" type="button" role="tab" id="tab-boss-fight" aria-controls="panel-boss-fight" aria-selected="false" tabindex="-1">Boss Fight</button>
+                        <button class="carousel__tab text-link link" type="button" role="tab" id="tab-rewards-and-progression" aria-controls="panel-rewards-and-progression" aria-selected="false" tabindex="-1">Rewards and Progression</button>
+                    </div>
+                    <div class="carousel__arrows">
+                        <button class="carousel__arrow text-link link" type="button" aria-label="Previous breakdown" data-step="-1">←</button>
+                        <button class="carousel__arrow text-link link" type="button" aria-label="Next breakdown" data-step="1">→</button>
+                    </div>
+                </div>
+                <div class="carousel__panels">
+                    <div class="carousel__panel" id="panel-combat-and-spells">
+                        <video class="carousel__media" src="/media/combat-and-spells.mp4" poster="/media/combat-and-spells-poster.jpg" preload="none" muted loop playsinline aria-label="Rap Wizards combat: casting a fire spell, reloading, and taking out a group of enemies"></video>
+                        <div class="carousel__text">
+                            <p>Movement and combat are twin-stick (or WASD and mouse on PC), a hybrid of Diablo-style isometric RPGs and twin-stick shooters.</p>
+                            <p>I wanted reloading to be dynamic and engaging, so the reload has a randomized sweet spot that rewards awareness and quick reactions.</p>
+                            <p>Combat leans into the fantasy of mixing modern guns with traditional spells, like a staple AoE Fireball. Each gang will have its own school of magic (more in Boss Fight).</p>
+                            <p>Playtesters found combat smooth and enjoyable. Surprisingly, they preferred the reload bar by the ammo counter over my Breath of the Wild-style placement next to the character. Next up is tuning bullet effects for readability and giving players more room to dodge or take cover.</p>
+                        </div>
+                    </div>
+                    <div class="carousel__panel" id="panel-enemy-ai">
+                        <video class="carousel__media" src="/media/enemy-ai.mp4" poster="/media/enemy-ai-poster.jpg" preload="none" muted loop playsinline aria-label="Rap Wizards enemy AI: two squads of AI gang members trading fire and pushing on each other"></video>
+                        <div class="carousel__text">
+                            <p>Enemy gang members (Gs) run on StateTree, Unreal's system for organizing AI into clear states (like attacking, moving, or reloading) and the rules for switching between them. It's built to handle many units at once, and it makes new behaviors easy to slot in as the AI grows. Like MOBA minions, Gs pick between other Gs, the player, and buildings based on proximity and threat.</p>
+                            <p>In combat they aim for a short time, fire a burst, then sidestep before the next one. It's a rudimentary form of dynamic behavior, but it reads clearly and gives the player a window to react.</p>
+                            <p>This is a proof of concept. Next I want to add threat and situational awareness: looking for cover when under fire, retreating when it makes sense, and jumping into fights to help other Gs.</p>
+                            <p>I also want more unit variety, like casters and big, aggressive heavies that push into melee or close-range firefights.</p>
+                        </div>
+                    </div>
+                    <div class="carousel__panel" id="panel-boss-fight">
+                        <video class="carousel__media" src="/media/boss-fight.mp4" poster="/media/boss-fight-poster.jpg" preload="none" muted loop playsinline aria-label="Rap Wizards boss fight: the boss shields himself, casts a cone attack, then a 360-degree shockwave ring"></video>
+                        <div class="carousel__text">
+                            <p>The boss, Ramirez, the Mystical Warlock, is an aggressive gang leader who constantly pushes the player. His spells pull players and Gs in toward his close-range fighting style, and each of his three phases adds a new ability. The clip picks up mid phase 3.</p>
+                            <p>Phase 1 adds a cone that pulls and damages, telegraphed so players can dodge to the side or back out of range. Phase 2 adds a bubble shield that reflects bullets back at whoever fired them. Phase 3 adds a 360° sweep that pulls everything in, which players can dash through with i-frames or outrun. After wiping a push, he tethers back to his base to regenerate.</p>
+                            <p>His gang represents the LA rap scene, with force and illusion magic as a nod to the unseen forces of hustle culture.</p>
+                            <p>Playtesting showed his speed can be overwhelming, so I'm tuning his pace and telegraphs, keeping in mind the progression players will have going in.</p>
+                        </div>
+                    </div>
+                    <div class="carousel__panel" id="panel-rewards-and-progression">
+                        <video class="carousel__media" src="/media/rewards-and-progression.mp4" poster="/media/rewards-and-progression-poster.jpg" preload="none" muted loop playsinline aria-label="Rap Wizards rewards: XP orbs and cash dropped by enemies fly to the player as they're collected"></video>
+                        <div class="carousel__text">
+                            <p>Rap Wizards is a PvE roguelite built for solo and, eventually, co-op play. Enemies drop XP and cash that magnetize to the player. XP levels up your character, and cash upgrades your base and your Gs.</p>
+                            <p>The design draws on MOBAs and roguelites in general, plus two custom arcade maps I loved: Extreme Candy War from Warcraft III and Nexus Wars from StarCraft II. Next up is meta progression between runs, plus neutral camps to take over and side objectives that give special rewards or bonuses.</p>
+                            <p>I also want enemy gangs to do more than scale up. Each run, they'd vary their strategy: G composition, upgrade branches, and playstyle, like economic or aggressive. That keeps runs dynamic and players on their toes, while every gang sticks to a core ethos so it keeps its identity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About</h2>
+            <div class="about__intro">
+                <img class="about__photo" src="/headshot.webp" width="640" height="800" alt="Dylan James Gordon" loading="lazy" decoding="async">
+                <div>
+                    <p>RPGs and MMORPGs are what got me into game design, especially how their systems work together to create the fantasies players want.</p>
+                    <p>I have a degree in Management Information Systems from Washington State, where I founded WSU Esports &amp; Gaming and grew it into the largest student organization on campus. I came back to school for game design and I'm graduating from Boise State in Fall 2027. I've interned at Curious Media as an HTML5 game developer in Unity and work as a project manager at studio\Blu.</p>
+                    <p>I'm looking for a game design internship for Summer 2027 and excited for what's next!</p>
+                </div>
+            </div>
+        </section>
     </main>
+    <footer class="footer">
+        <p>© 2026 Dylan James Gordon</p>
+        <ul class="footer__links" aria-label="Contact">
+            <li><a class="link" href="mailto:dylanjamesgordon15@gmail.com">Email</a></li>
+            <li><a class="link" href="https://www.linkedin.com/in/dylanjamesgordon/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a class="link" href="https://github.com/DylanJamesGordon" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+    </footer>
+
+    <dialog class="resume-overlay" aria-label="Resume">
+        <div class="resume-overlay__bar">
+            <a class="text-link link" href="/resume.pdf" download="Dylan James Gordon Resume.pdf">Download PDF</a>
+            <button class="resume-overlay__close link" type="button" aria-label="Close" autofocus>×</button>
+        </div>
+        <iframe class="resume-overlay__frame" title="Resume"></iframe>
+    </dialog>
 </body>
 
 </html>
