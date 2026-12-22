@@ -407,7 +407,7 @@ h2::after {
 
 .details {
     display: grid;
-    grid-template-columns: repeat(4, max-content);
+    grid-template-columns: repeat(5, max-content);
     gap: var(--space-3) var(--space-5);
     margin: 0 0 var(--space-4);
     font-weight: 500;
